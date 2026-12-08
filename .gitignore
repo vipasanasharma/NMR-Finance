@@ -10,3 +10,11 @@ frontend/node_modules/
 frontend/dist/
 frontend/.env
 *.tsbuildinfo
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+*.log
+.DS_Store
+.vscode/
+.idea/

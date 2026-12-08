@@ -3,9 +3,10 @@ from sqlalchemy.orm import Session
 
 from .db import Base, engine
 from . import v2_models  # noqa: F401 - register the v2 tables with metadata
+from . import japan_models  # noqa: F401 - register the Japan service tables
 from .v2_models import SchemaMigration
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 
 def migrate(target_engine=engine):
