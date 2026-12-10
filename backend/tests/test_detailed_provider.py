@@ -1,3 +1,4 @@
+from app.catalog import SERVICES
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 
@@ -34,7 +35,7 @@ def test_each_service_roundtrip_and_independent_access(demo, service):
     assert client.get(ROUTES[service], headers=employee).status_code == 200
     off = patch_service(client, service, False)
     assert off.status_code == 200
-    assert off.json()["effective_service_count"] == 4
+    assert off.json()["effective_service_count"] == len(SERVICES) - 1
     denied = client.get(ROUTES[service], headers={**employee, "X-Request-ID": f"denied-{service}"})
     assert denied.status_code == 403
     assert denied.json()["error"]["code"] == "SERVICE_ACCESS_DISABLED"
@@ -72,7 +73,7 @@ def test_master_toggle_preserves_individual_settings_and_admin_view(demo):
     secondary = client.get(ROUTES["stock"], headers=auth(employee_token("SEC-001", "secondary-demo")))
     assert secondary.status_code == 200
     on = client.patch(ACCESS, headers=auth(admin_token()), json={"enabled": True, "reason": "Restore master gate"})
-    assert on.json()["effective_service_count"] == 4
+    assert on.json()["effective_service_count"] == len(SERVICES) - 1
     assert client.get(ROUTES["stock"], headers=employee).status_code == 200
     assert client.get(ROUTES["pension"], headers=employee).json()["error"]["code"] == "SERVICE_ACCESS_DISABLED"
     with Session(engine) as db:
@@ -193,7 +194,7 @@ def test_seed_extension_is_idempotent(demo):
     with Session(engine) as db:
         before = db.query(TenantServiceSetting).count()
         seed(db)
-        assert db.query(TenantServiceSetting).count() == before == 10
+        assert db.query(TenantServiceSetting).count() == before == 2 * len(SERVICES)
 
 
 def test_earlier_display_labels_refresh_without_resetting_access(demo):

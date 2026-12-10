@@ -10,6 +10,7 @@ from app.v2_pension_seed import seed_pension
 from app.v2_equity_seed import seed_equity
 from app.v2_custody_seed import seed_custody
 from app.v2_wellness_seed import seed_wellness
+from app.v2_japan_seed import seed_japan
 from app.security import mint_token
 
 
@@ -26,6 +27,7 @@ def demo(tmp_path, monkeypatch):
         seed_equity(db)
         seed_custody(db)
         seed_wellness(db)
+        seed_japan(db)
 
     def override_db():
         with Session(engine) as db:

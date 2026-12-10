@@ -1,3 +1,4 @@
+from app.catalog import SERVICES
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -28,7 +29,7 @@ def test_population_is_deterministic_and_has_linked_records(tmp_path):
         seed_wellness(db)
         assert db.scalar(select(func.count()).select_from(Tenant)) == 3
         assert db.scalar(select(func.count()).select_from(Employee)) == 256
-        assert db.scalar(select(func.count()).select_from(ClientServiceAgreement)) == 15
+        assert db.scalar(select(func.count()).select_from(ClientServiceAgreement)) == 3 * len(SERVICES)
         assert db.get(ParticipantOperationalProfile, "TYO-0011").cohort == "RECENT_JOINER"
         assert not db.get(Employee, "AST-0017").active
         assert stock_summary(db, "toyota-demo", "TYO-0001")["uninvested_cash_jpy"] == "3000.00"
@@ -36,5 +37,5 @@ def test_population_is_deterministic_and_has_linked_records(tmp_path):
         seed_population(db)
         seed_service_agreements(db)
         assert db.scalar(select(func.count()).select_from(Employee)) == 256
-        assert db.scalar(select(func.count()).select_from(ClientServiceAgreement)) == 15
+        assert db.scalar(select(func.count()).select_from(ClientServiceAgreement)) == 3 * len(SERVICES)
     engine.dispose()

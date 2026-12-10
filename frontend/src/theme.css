@@ -1,0 +1,75 @@
+/* NMR provider console · theme v2 (charcoal + crimson, bilingual) */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
+:root { --nmr-red: #C8102E; --nmr-red-dark: #9E0C24; --nmr-ink: #14161B; --nmr-ink-2: #1D2027; --nmr-line: #E4E6EA; --nmr-bg: #F4F5F7;
+  font-family: 'DM Sans', 'Noto Sans JP', Arial, sans-serif; background: var(--nmr-bg); }
+[lang="ja"] { font-family: 'Noto Sans JP', sans-serif; }
+
+/* sidebar */
+.sidebar { background: linear-gradient(180deg, var(--nmr-ink) 0%, #101216 100%); border-right: 1px solid #000; }
+.brand { border-bottom-color: #2A2E36; }
+.brand-mark span { color: var(--nmr-red); }
+.brand small { color: #9CA3AF; letter-spacing: 2px; }
+.workspace-label { color: #6B7280; }
+.nav-group { color: #6B7280; display: flex; justify-content: space-between; align-items: baseline; }
+.nav-group span { letter-spacing: 0; font-weight: 500; font-size: 10px; color: #4B5563; }
+.admin-group { border-top-color: #2A2E36; }
+.sidebar nav button { color: #C5CAD3; padding: 9px 14px; border-left: 3px solid transparent; border-radius: 6px; }
+.sidebar nav button:hover { background: #22262E; color: #fff; }
+.sidebar nav button.active { background: #262A33; border-left: 3px solid var(--nmr-red); color: #fff; }
+.active .nav-dot { background: var(--nmr-red); border-color: var(--nmr-red); }
+.nav-text { display: flex; flex-direction: column; line-height: 1.25; flex: 1; }
+.nav-text small { font-size: 10px; color: #7C8491; font-weight: 400; margin-top: 1px; }
+.active .nav-text small { color: #C9CDD4; }
+.nav-live { font-size: 8.5px; font-weight: 800; letter-spacing: 1px; color: #fff; background: var(--nmr-red); padding: 2px 5px; border-radius: 3px; animation: nmrpulse 2s infinite; }
+@keyframes nmrpulse { 50% { opacity: .55; } }
+.sidebar-context { color: #F3B3BD; border-color: #5B2731; }
+
+/* topbar + page head */
+.topbar { border-bottom-color: var(--nmr-line); box-shadow: 0 1px 0 rgba(0,0,0,.02); }
+.eyebrow { color: var(--nmr-red); }
+.page-head h1 { font-size: 28px; color: var(--nmr-ink); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.ja-title { font-family: 'Noto Sans JP', sans-serif; font-size: 15px; font-weight: 500; color: #8A919C; letter-spacing: 0; }
+
+/* cards */
+.metric, .section, .overview-banner, .employee-toolbar, .loading, .access-panel, .resource { border-radius: 10px; border-color: var(--nmr-line); box-shadow: 0 1px 2px rgba(17,24,39,.04); }
+.metric { position: relative; overflow: hidden; transition: box-shadow .18s, transform .18s; }
+.metric::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 36px; background: var(--nmr-red); border-radius: 0 0 3px 0; }
+.metric:hover { box-shadow: 0 8px 20px rgba(17,24,39,.07); transform: translateY(-1px); }
+.metric strong { color: var(--nmr-ink); font-size: 24px; }
+.overview-banner { border-left: 0; background: linear-gradient(120deg, var(--nmr-ink) 0%, #2A1219 100%); color: #fff; padding: 30px 32px; }
+.overview-banner h2 { color: #fff; font-size: 22px; }
+.overview-banner p { color: #C9CDD4; }
+.overview-banner .eyebrow { color: #FF8FA0; }
+.access-panel { border-top-color: var(--nmr-red); }
+.section-heading h2 { color: var(--nmr-ink); }
+th { background: #F7F8FA; color: #6B7280; }
+tbody tr:hover { background: #FBF7F8; }
+.primary { background: var(--nmr-ink); border-radius: 7px; }
+.primary:hover { background: #000; }
+.danger { background: var(--nmr-red); border-radius: 7px; }
+.danger:hover { background: var(--nmr-red-dark); }
+.status.on { background: #E8F6EE; color: #1E7A47; }
+.status.off { background: #FDECEF; color: var(--nmr-red-dark); }
+.notice { border-left-color: var(--nmr-red); background: #FFF7F8; color: #4B5563; border-radius: 0 8px 8px 0; }
+.head-controls select, .employee-toolbar select { border-radius: 7px; }
+
+/* login */
+.login-brand { background: radial-gradient(700px 420px at 110% -10%, rgba(200,16,46,.5), transparent 60%), var(--nmr-ink); }
+.login-line { background: var(--nmr-red); }
+.login-ja { font-family: 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 18px; color: #C9CDD4; margin: 10px 0 0; }
+.login-points { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 10px; color: #C9CDD4; font-size: 13px; }
+.login-points li::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--nmr-red); border-radius: 2px; margin-right: 10px; }
+.login-panel input { border-radius: 7px; }
+.login-panel .primary { background: var(--nmr-red); }
+.login-panel .primary:hover { background: var(--nmr-red-dark); }
+
+/* MCP live + Japan pages */
+.mcp-hero { background: linear-gradient(120deg, var(--nmr-ink) 0%, #3A0F19 100%); border: 0; border-radius: 12px; }
+.mcp-hero .eyebrow { color: #FF8FA0; }
+.mcp-hero button.primary { background: var(--nmr-red); }
+.pill.mcp { background: #FDECEF; color: var(--nmr-red-dark); }
+.pill.hr { background: #1F2937; }
+.jp-notice { border-left-color: #16A34A; background: #F3FBF6; }
+.jp-bar i { background: #16A34A; }
+.jp-link { color: var(--nmr-red); }
+.nav-group { white-space: nowrap; flex-wrap: wrap; column-gap: 10px; row-gap: 3px; }

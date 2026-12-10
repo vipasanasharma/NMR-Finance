@@ -37,6 +37,11 @@ from .population_seed import seed_population, seed_service_agreements
 from .v2_models import ClientServiceAgreement, LegalEntity, ParticipantOperationalProfile
 from .provider_ops import router as provider_ops_router
 from .provider_employee_records import router as provider_employee_records_router
+from .japan_v2 import router as japan_v2_router
+from .corporate_v2 import router as corporate_v2_router
+from .v2_japan_seed import seed_japan
+from .mcp_server import McpEndpoint, bind_app, mcp_lifespan
+from starlette.routing import Route
 
 logger = logging.getLogger("nmr.api")
 logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -46,7 +51,8 @@ logging.basicConfig(level=logging.INFO, format="%(message)s")
 async def lifespan(_app: FastAPI):
     if get_db in _app.dependency_overrides:
         # The test harness seeds its isolated database before opening TestClient.
-        yield
+        async with mcp_lifespan():
+            yield
         return
     migrate(engine)
     with SessionLocal() as db:
@@ -58,7 +64,9 @@ async def lifespan(_app: FastAPI):
         seed_equity(db)
         seed_custody(db)
         seed_wellness(db)
-    yield
+        seed_japan(db)
+    async with mcp_lifespan():
+        yield
 
 
 app = FastAPI(title="NMR Workplace Finance Provider API", version="2.0.0",
@@ -71,9 +79,13 @@ app.include_router(custody_v2_router)
 app.include_router(wellness_v2_router)
 app.include_router(provider_ops_router)
 app.include_router(provider_employee_records_router)
+app.include_router(japan_v2_router)
+app.include_router(corporate_v2_router)
+bind_app(app)
+app.router.routes.append(Route("/mcp", endpoint=McpEndpoint(), methods=["GET", "POST", "DELETE"]))
 origins = [x.strip() for x in os.getenv("NMR_CORS_ORIGINS", "http://localhost:5173").split(",") if x.strip()]
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=False,
-                   allow_methods=["GET", "POST", "PATCH"], allow_headers=["Authorization", "Content-Type", "X-Request-ID", "Idempotency-Key"],
+                   allow_methods=["GET", "POST", "PATCH", "DELETE"], allow_headers=["Authorization", "Content-Type", "X-Request-ID", "Idempotency-Key"],
                    expose_headers=["X-Request-ID"])
 
 

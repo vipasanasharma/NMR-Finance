@@ -5,5 +5,6 @@ import './style.css'
 import './details.css'
 import './workbenches.css'
 import './record-layout.css'
+import './theme.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>)
